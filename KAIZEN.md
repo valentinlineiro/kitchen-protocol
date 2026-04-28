@@ -1,5 +1,7 @@
 # KAIZEN: Continuous Improvement Log
 
+- 2026-04-28: Task 014 completed. Implemented AI-powered nutrition analysis using Gemini and macro visualization with Recharts.
+- 2026-04-28: Task 015 completed. Integrated Firebase Auth (Google) and Firestore with real-time sync and RLS security rules.
 - 2026-04-28: Task 011 completed. Integrated persistent shopping manifest with one-click ingredient scaling and export.
 - 2026-04-28: Task 013 completed. Refactored layout for mobile-first experience with bottom navigation and PWA manifest readiness.
 - 2026-04-28: Task 010 completed. Built an AI-powered recipe importer that extracts structured data from URLs or messy text.

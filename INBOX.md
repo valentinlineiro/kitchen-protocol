@@ -1,10 +1,10 @@
 # ARCH Dashboard: Cooking Recipes App
 
 ## 🎯 Active Focus
-- [TASK-015: Multi-user Protocol (Firebase Integration)](/tasks/TASK-015.md) (IN_PROGRESS)
+- [TASK-014: AI Nutrition Analysis & Macro Tracking](/tasks/TASK-014.md) (IN_PROGRESS)
 
 ## 📋 Task Backlog
-- [TASK-014: AI Nutrition Analysis & Macro Tracking](/tasks/TASK-014.md) (TODO)
+*Backlog is empty.*
 
 ## 💡 Ideas Drafted
 *No ideas currently in draft.*
@@ -23,3 +23,4 @@
 - [TASK-011: Interactive Shopping List & Inventory Integration](/archive/TASK-011.md) (DONE)
 - [TASK-012: Auto-Promotion Protocol Integration](/archive/TASK-012.md) (DONE)
 - [TASK-013: Mobile-First & PWA Optimization](/archive/TASK-013.md) (DONE)
+- [TASK-015: Multi-user Protocol (Firebase Integration)](/archive/TASK-015.md) (DONE)

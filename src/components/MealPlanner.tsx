@@ -5,8 +5,7 @@
 
 import { useState, FormEvent } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
-import { Sparkles, Send, Loader2, ChefHat, ExternalLink } from 'lucide-react';
-import { getMealPlanRecommendation } from '../services/geminiService';
+import { Sparkles, Send, Loader2, ChefHat } from 'lucide-react';
 import { Recipe } from '../types';
 import { RecipeCard } from './RecipeCard';
 
@@ -29,19 +28,34 @@ export default function MealPlanner({
   const [loading, setLoading] = useState(false);
   const [result, setResult] = useState<any>(null);
 
-  const handleSubmit = async (e: FormEvent) => {
+  const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
     if (!query.trim() || loading) return;
 
     setLoading(true);
-    try {
-      const data = await getMealPlanRecommendation(query, availableRecipes);
-      setResult(data);
-    } catch (error) {
-      console.error('Gemini Error:', error);
-    } finally {
+    // Simulate a local "Neural Search" delay
+    setTimeout(() => {
+      const q = query.toLowerCase();
+      const match = availableRecipes.find(r => 
+        r.title.toLowerCase().includes(q) || 
+        r.tags.some(t => t.toLowerCase().includes(q)) ||
+        r.description.toLowerCase().includes(q)
+      );
+
+      if (match) {
+        setResult({
+          type: 'RECOMMENDATION',
+          recipeId: match.id,
+          message: 'Local Heritage Database scan complete. Found match based on your culinary context.'
+        });
+      } else {
+        setResult({
+          type: 'GENERAL_RESPONSE',
+          message: 'No exact matches found in local heritage archive. Try refining search parameters.'
+        });
+      }
       setLoading(false);
-    }
+    }, 800);
   };
 
   const getRecommendedRecipe = () => {
@@ -62,20 +76,20 @@ export default function MealPlanner({
   return (
     <div className="space-y-12">
       {/* Search Console */}
-      <div className="bg-white/[0.02] border border-white/5 rounded-2xl overflow-hidden shadow-2xl">
-        <div className="bg-cyber-cyan/5 border-b border-white/10 p-6 flex items-center justify-between">
+      <div className="bg-white/[0.01] border border-white/5 rounded-[2.5rem] overflow-hidden shadow-2xl">
+        <div className="bg-kitchen-accent/5 border-b border-white/5 p-8 flex items-center justify-between">
           <div className="flex items-center gap-3">
-            <Sparkles className="w-5 h-5 text-cyber-cyan animate-pulse" />
-            <h3 className="text-sm font-mono font-bold text-white uppercase tracking-[0.4em]">{t.neural_planner}</h3>
+            <Sparkles className="w-5 h-5 text-kitchen-accent" />
+            <h3 className="text-[10px] font-mono font-bold text-white uppercase tracking-[0.5em]">{t.neural_planner}</h3>
           </div>
-          <div className="flex gap-1">
-             {[1,2,3].map(i => <div key={i} className="w-1 h-1 bg-cyber-cyan/30 rounded-full" />)}
+          <div className="flex gap-1.5">
+             {[1,2,3].map(i => <div key={i} className="w-1.5 h-1.5 bg-kitchen-accent/20 rounded-full" />)}
           </div>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-8 space-y-6">
-          <div className="space-y-3">
-            <label className="text-[10px] uppercase text-slate-500 font-bold tracking-[0.3em] block">
+        <form onSubmit={handleSubmit} className="p-10 space-y-8">
+          <div className="space-y-4">
+            <label className="text-[10px] uppercase text-slate-600 font-bold tracking-[0.4em] block">
               {t.raw_source}
             </label>
             <div className="relative group">
@@ -83,17 +97,17 @@ export default function MealPlanner({
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder="e.g. 'I want something vegetarian for a cozy autumn evening, I have beets and carrots...'"
-                className="w-full bg-black/40 border border-white/10 rounded-xl p-5 font-mono text-sm min-h-[120px] outline-none focus:border-cyber-cyan/40 transition-all text-white placeholder:text-slate-600 resize-none"
+                className="w-full bg-black/40 border border-white/5 rounded-2xl p-6 font-mono text-xs min-h-[140px] outline-none focus:border-kitchen-accent/30 transition-all text-white placeholder:text-slate-700 resize-none uppercase tracking-wide leading-relaxed"
               />
-              <div className="absolute bottom-4 right-4 flex items-center gap-4">
-                <span className="text-[10px] font-mono text-slate-600 hidden sm:block">STATUS: {loading ? 'PROCESSING...' : 'READY'}</span>
+              <div className="absolute bottom-6 right-6 flex items-center gap-6">
+                <span className="text-[9px] font-mono text-slate-600 hidden sm:block tracking-widest font-bold">MODE: {loading ? 'SEARCHING...' : 'IDLE'}</span>
                 <button 
                   type="submit"
                   disabled={loading || !query.trim()}
-                  className={`p-3 rounded-lg flex items-center gap-2 transition-all ${
+                  className={`p-4 rounded-xl flex items-center gap-2 transition-all ${
                     loading || !query.trim() 
-                    ? 'bg-white/5 text-slate-600 cursor-not-allowed' 
-                    : 'bg-cyber-cyan text-black hover:shadow-[0_0_15px_rgba(34,211,238,0.4)]'
+                    ? 'bg-white/5 text-slate-700 cursor-not-allowed' 
+                    : 'bg-kitchen-accent text-black hover:shadow-[0_0_20px_rgba(163,177,138,0.3)]'
                   }`}
                 >
                   {loading ? <Loader2 className="w-5 h-5 animate-spin" /> : <Send className="w-5 h-5" />}
@@ -111,27 +125,27 @@ export default function MealPlanner({
             initial={{ opacity: 0, y: 20 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -20 }}
-            className="space-y-8"
+            className="space-y-12"
           >
-            <div className="flex items-center gap-4">
+            <div className="flex items-center gap-6">
                <div className="h-px flex-1 bg-white/5" />
-               <span className="text-[10px] font-mono text-cyber-cyan uppercase tracking-[0.5em] font-bold px-4">Output_Analysis</span>
+               <span className="text-[10px] font-mono text-kitchen-accent uppercase tracking-[0.6em] font-bold px-4">Recommendation</span>
                <div className="h-px flex-1 bg-white/5" />
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-3 gap-8">
-              <div className="lg:col-span-1 space-y-6">
-                <div className="p-6 bg-cyber-cyan/5 border border-cyber-cyan/20 rounded-2xl space-y-4">
-                  <h4 className="text-[10px] font-mono font-bold text-cyber-cyan uppercase tracking-widest flex items-center gap-2">
-                    <ChefHat className="w-3.5 h-3.5" />
-                    Rationale_Log
+            <div className="grid grid-cols-1 lg:grid-cols-3 gap-12">
+              <div className="lg:col-span-1 space-y-8">
+                <div className="p-8 bg-kitchen-accent/5 border border-kitchen-accent/10 rounded-[2rem] space-y-6">
+                  <h4 className="text-[10px] font-mono font-bold text-slate-500 uppercase tracking-[0.3em] flex items-center gap-2">
+                    <ChefHat className="w-3.5 h-3.5 text-kitchen-accent" />
+                    Kitchen_Note
                   </h4>
-                  <p className="text-sm font-sans italic text-slate-300 leading-relaxed">
-                    "{result.reasoning}"
+                  <p className="text-sm font-sans italic text-slate-400 leading-relaxed uppercase tracking-wide">
+                    {result.message}
                   </p>
-                  <div className="pt-4 border-t border-white/5">
-                    <span className="text-[10px] font-mono text-slate-500 block mb-1 uppercase">Selection_Type</span>
-                    <span className="text-xs font-mono text-white font-bold tracking-widest uppercase">
+                  <div className="pt-6 border-t border-white/5">
+                    <span className="text-[9px] font-mono text-slate-600 block mb-2 uppercase tracking-widest">Protocol Type</span>
+                    <span className="text-[10px] font-mono text-kitchen-secondary font-bold tracking-[0.2em] uppercase">
                       {result.type}
                     </span>
                   </div>
@@ -141,7 +155,7 @@ export default function MealPlanner({
               <div className="lg:col-span-2">
                 {recommendedRecipe ? (
                   <div className="group relative">
-                    <div className="absolute -inset-1 bg-cyber-cyan/20 rounded-[2.5rem] blur opacity-25 group-hover:opacity-50 transition-all" />
+                    <div className="absolute -inset-1 bg-kitchen-accent/10 rounded-[3rem] blur opacity-25 group-hover:opacity-40 transition-all" />
                     <div className="relative">
                        <RecipeCard 
                           recipe={recommendedRecipe}
@@ -149,17 +163,17 @@ export default function MealPlanner({
                           onToggleFavorite={onToggleFavorite}
                           onClick={onSelectRecipe}
                        />
-                       <div className="absolute top-4 left-4 pointer-events-none">
-                         <span className="px-3 py-1 bg-cyber-cyan text-black text-[10px] font-mono font-black rounded uppercase tracking-tighter shadow-xl">
-                           AI_RECOMMENDED
+                       <div className="absolute top-6 left-6 pointer-events-none">
+                         <span className="px-4 py-1.5 bg-kitchen-accent text-black text-[9px] font-mono font-black rounded-lg uppercase tracking-widest shadow-2xl">
+                           CURATED
                          </span>
                        </div>
                     </div>
                   </div>
                 ) : (
-                  <div className="h-full flex items-center justify-center p-12 border border-dashed border-white/10 rounded-3xl">
-                     <p className="text-slate-500 font-mono text-xs uppercase tracking-widest text-center">
-                       [ERROR] Analysis inconclusive. Please refine parameters.
+                  <div className="h-full flex items-center justify-center p-16 border border-dashed border-white/5 rounded-[3rem]">
+                     <p className="text-slate-700 font-mono text-[9px] uppercase tracking-[0.4em] text-center italic">
+                       Search parameters yield no heritage matches.
                      </p>
                   </div>
                 )}

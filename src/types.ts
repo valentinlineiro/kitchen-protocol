@@ -29,6 +29,13 @@ export interface ShoppingItem extends Ingredient {
   recipeTitle?: string;
 }
 
+export interface NutritionData {
+  calories: number;
+  protein: number;
+  carbs: number;
+  fats: number;
+}
+
 export interface Recipe {
   id: string;
   title: string;
@@ -42,4 +49,6 @@ export interface Recipe {
   mealType: MealType;
   image: string;
   tags: string[];
+  nutrition?: NutritionData;
+  allergens?: string[];
 }

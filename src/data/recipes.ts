@@ -32,7 +32,8 @@ export const recipes: Recipe[] = [
     difficulty: Difficulty.EASY,
     mealType: MealType.LUNCH,
     image: 'https://images.unsplash.com/photo-1512621776951-a57141f2eefd?auto=format&fit=crop&q=80&w=1000',
-    tags: ['Salad', 'Vegetarian', 'Seasonal']
+    tags: ['Salad', 'Vegetarian', 'Seasonal'],
+    allergens: ['Dairy', 'Nuts']
   },
   {
     id: 'sourdough-bread',
@@ -57,7 +58,8 @@ export const recipes: Recipe[] = [
     difficulty: Difficulty.HARD,
     mealType: MealType.SNACK,
     image: 'https://images.unsplash.com/photo-1585478259715-876a6a81fc08?auto=format&fit=crop&q=80&w=1000',
-    tags: ['Baking', 'Bread', 'Advanced']
+    tags: ['Baking', 'Bread', 'Advanced'],
+    allergens: ['Gluten']
   },
   {
     id: 'beef-bourguignon',
@@ -84,7 +86,8 @@ export const recipes: Recipe[] = [
     difficulty: Difficulty.MEDIUM,
     mealType: MealType.DINNER,
     image: 'https://images.unsplash.com/photo-1534939561126-755ec6177c91?auto=format&fit=crop&q=80&w=1000',
-    tags: ['French', 'Dinner', 'Slow Cook']
+    tags: ['French', 'Dinner', 'Slow Cook'],
+    allergens: []
   },
   {
     id: 'mushroom-risotto',
@@ -111,7 +114,8 @@ export const recipes: Recipe[] = [
     difficulty: Difficulty.MEDIUM,
     mealType: MealType.DINNER,
     image: 'https://images.unsplash.com/photo-1476124369491-e7addf5db371?auto=format&fit=crop&q=80&w=1000',
-    tags: ['Italian', 'Vegetarian', 'Mains']
+    tags: ['Italian', 'Vegetarian', 'Mains'],
+    allergens: ['Dairy']
   },
   {
     id: 'lavender-pannacotta',
@@ -136,6 +140,7 @@ export const recipes: Recipe[] = [
     difficulty: Difficulty.EASY,
     mealType: MealType.DESSERT,
     image: 'https://images.unsplash.com/photo-1488477181946-6428a0291777?auto=format&fit=crop&q=80&w=1000',
-    tags: ['Dessert', 'Sweet', 'Floral']
+    tags: ['Dessert', 'Sweet', 'Floral'],
+    allergens: ['Dairy']
   }
 ];

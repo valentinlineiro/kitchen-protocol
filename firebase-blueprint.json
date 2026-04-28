@@ -1,0 +1,94 @@
+{
+  "entities": {
+    "recipe": {
+      "title": "Recipe Entity",
+      "description": "Structured culinary protocol with ingredients and instructions.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "title": { "type": "string" },
+        "image": { "type": "string" },
+        "description": { "type": "string" },
+        "prepTime": { "type": "number" },
+        "cookTime": { "type": "number" },
+        "difficulty": { "type": "string", "enum": ["Easy", "Medium", "Hard"] },
+        "servings": { "type": "number" },
+        "mealType": { "type": "string", "enum": ["Breakfast", "Lunch", "Dinner", "Snack", "Dessert"] },
+        "ingredients": {
+          "type": "array",
+          "items": { "$ref": "#/entities/ingredient" }
+        },
+        "steps": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "tags": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "allergens": {
+          "type": "array",
+          "items": { "type": "string" }
+        },
+        "ownerId": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "nutrition": {
+          "type": "object",
+          "properties": {
+            "calories": { "type": "number" },
+            "protein": { "type": "number" },
+            "carbs": { "type": "number" },
+            "fats": { "type": "number" }
+          }
+        }
+      },
+      "required": ["title", "ingredients", "steps", "ownerId"]
+    },
+    "ingredient": {
+      "title": "Ingredient Component",
+      "description": "A single component of a recipe manifest.",
+      "type": "object",
+      "properties": {
+        "item": { "type": "string" },
+        "amount": { "type": "string" },
+        "unit": { "type": "string" }
+      }
+    },
+    "favorite": {
+      "title": "Favorite Pointer",
+      "description": "Link to a saved recipe.",
+      "type": "object",
+      "properties": {
+        "recipeId": { "type": "string" },
+        "savedAt": { "type": "string", "format": "date-time" }
+      }
+    },
+    "shoppingItem": {
+      "title": "Shopping Manifest Entry",
+      "description": "Item in the user's shopping list.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string" },
+        "item": { "type": "string" },
+        "amount": { "type": "string" },
+        "unit": { "type": "string" },
+        "checked": { "type": "boolean" },
+        "recipeTitle": { "type": "string" }
+      }
+    }
+  },
+  "firestore": {
+    "users/{userId}/customRecipes/{recipeId}": {
+      "schema": "recipe",
+      "description": "User-generated recipes."
+    },
+    "users/{userId}/favorites/{recipeId}": {
+      "schema": "favorite",
+      "description": "Recipes saved by the user."
+    },
+    "users/{userId}/shoppingList/{itemId}": {
+      "schema": "shoppingItem",
+      "description": "The user's active shopping manifest."
+    }
+  }
+}

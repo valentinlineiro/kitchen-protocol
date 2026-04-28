@@ -1,0 +1,90 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 0. Global safety net
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // --- Helpers ---
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isOwner(userId) {
+      return isSignedIn() && request.auth.uid == userId;
+    }
+
+    function isValidId(id) {
+      return id is string && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isServerTimestamp(field) {
+      return field == request.time;
+    }
+
+    // --- Entity Validations ---
+
+    function isValidRecipe(data) {
+      return data.keys().hasAll(['title', 'ingredients', 'steps', 'ownerId', 'createdAt'])
+        && data.title is string && data.title.size() <= 200
+        && data.ingredients is list && data.ingredients.size() <= 100
+        // Basic type check for first ingredient if exists
+        && (data.ingredients.size() == 0 || (data.ingredients[0] is map && data.ingredients[0].item is string))
+        && data.steps is list && data.steps.size() <= 100
+        && data.ownerId == request.auth.uid
+        && isServerTimestamp(data.createdAt);
+    }
+
+    function isValidFavorite(data) {
+      return data.keys().hasAll(['recipeId', 'savedAt'])
+        && isValidId(data.recipeId)
+        && isServerTimestamp(data.savedAt);
+    }
+
+    function isValidShoppingItem(data) {
+      return data.keys().hasAll(['id', 'item', 'amount', 'unit', 'checked'])
+        && data.item is string && data.item.size() <= 100
+        && data.checked is bool
+        && data.id is string;
+    }
+
+    // --- Collections ---
+
+    match /users/{userId} {
+      // User root - handle profile if needed later
+      
+      match /customRecipes/{recipeId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidRecipe(incoming());
+        allow update: if isOwner(userId) && isValidRecipe(incoming())
+          && (incoming().diff(existing()).affectedKeys().hasOnly(['title', 'description', 'image', 'prepTime', 'cookTime', 'difficulty', 'servings', 'mealType', 'ingredients', 'steps', 'tags', 'allergens', 'updatedAt', 'nutrition'])
+              && isServerTimestamp(incoming().updatedAt));
+        allow delete: if isOwner(userId);
+      }
+
+      match /favorites/{recipeId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidFavorite(incoming());
+        allow update: if false; // Favorites are immutable, just delete and re-add
+        allow delete: if isOwner(userId);
+      }
+
+      match /shoppingList/{itemId} {
+        allow read: if isOwner(userId);
+        allow create: if isOwner(userId) && isValidShoppingItem(incoming());
+        allow update: if isOwner(userId) && isValidShoppingItem(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['checked']); // Only allow toggling checked status for shopping list
+        allow delete: if isOwner(userId);
+      }
+    }
+  }
+}

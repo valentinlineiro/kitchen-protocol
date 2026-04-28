@@ -1,5 +1,5 @@
 # TASK-015: Multi-user Protocol (Firebase Integration)
-Status: IN_PROGRESS
+Status: DONE
 Focus: yes
 Acceptance Criteria:
 - Integrate Firebase Authentication (Google Login)
@@ -7,4 +7,4 @@ Acceptance Criteria:
 - Implement Row-Level Security (RLS) rules to isolate user data
 - Add "Profile" view with logout and sync status
 
-Created-at: 2026-04-28T09:39:00Z
+Closed-at: 2026-04-28T09:44:00Z
